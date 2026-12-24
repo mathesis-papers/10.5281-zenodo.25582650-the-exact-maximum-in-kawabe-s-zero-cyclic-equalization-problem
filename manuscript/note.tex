@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The exact maximum in Kawabe's zero-cyclic equalization problem},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Combinatorics on words; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The exact maximum in Kawabe's\\zero-cyclic equalization problem}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Kawabe's open question (arXiv:2612.05172v1, \S8, p.~16)
+by showing that $\lfloor(n-2)^2/4\rfloor$ simultaneous zero insertions
+per word suffice and are sometimes necessary at every length $n\ge1$.
+Two equal-weight binary words receive the same insertion vector and must agree up to rotation.
+We pair downward and upward crossings of the same height to shorten
+routes in Kawabe's transport graph. If each word has $p\ge2$ zeros
+and $w\ge2$ ones, allowing a choice of one symbol to insert throughout
+gives the sharp bound $(p-1)(w-1)$.
+\end{abstract}
+
+\section{The question}
+
+For binary words $u,v$ of length $n$ with the same number of ones,
+how many zeros must we insert to make one word a cyclic rotation of the other?
+For a word $z=z_0\cdots z_{n-1}$ and $x\in\mathbb Z_{\ge0}^n$, write
+\[
+ I_x(z)=z_0\,0^{x_0}\cdots z_{n-1}\,0^{x_{n-1}}.
+\]
+Following Kawabe \cite[\S1 and Definition~3.1]{K}, let $K_0(u,v)$ be the
+least $\sum_t x_t$ such that $I_x(u)$ and $I_x(v)$ are rotations of each
+other. The same $x$ acts on both words. Let $M_0(n)$ be the maximum of
+$K_0$ over these pairs. Kawabe writes \cite[\S8, p.~16]{K},
+\lq\lq Determining the lower-order terms in $M_0(n)$, or finding an exact formula,
+remains open.'' We show that Kawabe's lower bound is exact.
+
+Thongjarast \cite[Theorem~3, p.~5]{T} proved that equal weight characterizes
+feasibility. With $w\ge1$ ones and $p=n-w$ zeros per word, Kawabe
+\cite[Theorem~5.2 and Corollary~6.3]{K} obtained $K_0\le p(w-1)$ and,
+for $n\ge4$,
+\[
+ \left\lfloor (n-2)^2/4\right\rfloor \le M_0(n)
+ \le \left\lfloor (n-1)^2/4\right\rfloor .
+\]
+Kawabe's routing argument allows $p$ paths of length $w-1$. We can
+either omit one path or shorten the bound on every path.
+
+\begin{theorem}\label{main}
+For every integer $n\ge1$, the maximum $M_0(n)$ of the minimum number
+of simultaneous zero insertions per word needed to make two equal-weight
+length-$n$ binary words cyclically equivalent is
+\[
+ M_0(n)=\left\lfloor (n-2)^2/4\right\rfloor .
+\]
+For any such pair $u,v$ with $p\ge2$ zeros and $w\ge2$ ones per word,
+the minimum $K_0(u,v)$ satisfies
+\begin{equation}\label{prod}
+ K_0(u,v)\le \max\{(p-1)(w-1),\,p(w-2)\}.
+\end{equation}
+\end{theorem}
+\newpage
+\section{Routing the zeros}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If the words coincide or $\min(p,w)\le1$, they agree up to rotation. Assume henceforth that $u\ne v$ and
+$p,w\ge2$.
+
+\paragraph{A route for each zero.}
+We use Kawabe's gap graph and insertion--flow correspondence
+\cite[\S3, Lemma~3.2 and Corollary~3.3]{K}. Label the ones of each
+word in cyclic order by $\mathbb Z/w\mathbb Z$. A gap consists of the
+zeros following a one up to the next one. Write $p_z(t)$ for the label
+of the last one at or before position $t$ in cyclic order in word $z$.
+For $r\in\mathbb Z/w\mathbb Z$, to align gap $i$ of $u$ with gap $i+r$ of $v$, put one directed edge
+at each original position $t$,
+\[
+ T(t)=p_v(t)-r \ \longrightarrow\ H(t)=p_u(t).
+\]
+Following the routing principle of \cite[Lemma~5.1]{K}, pair the $p$ zeros of $u$ bijectively with those of $v$. For each pair
+at positions $a,b$, respectively, send one unit from $H(a)$ to $T(b)$.
+Use as $x_t$ the total number of traversals of edge $t$. Indeed,
+at vertex $i$ the inflow minus outflow equals the number of zeros in
+gap $i+r$ of $v$ minus the number in gap $i$ of $u$. Insertions increase
+those two gap lengths by the outflow and inflow, respectively, making
+them equal. Reading from aligned ones now gives the same word.
+Thus the sum of all path lengths is an attainable cost.
+
+\paragraph{Choosing the alignment.}
+As in Kawabe \cite[Lemma~4.1, pp.~7--9]{K}, let the height after
+position $t$ be the prefix sum of $u_j-v_j$ through $t$.
+It returns to zero after a circuit. A common one is a position of
+type $(1,1)$. If either extreme height has no common one, interchange
+the words if necessary so that the minimum has none. Cut just after a
+minimum and label the ones in each word starting at $0$ after the cut.
+All new prefix heights are nonnegative. Rotating $x$ with the words preserves cost. Ignoring $(0,0)$ positions,
+the first step must be $(1,0)$ and the last $(0,1)$.
+
+With this indexing, $r=0$ gives a strongly connected graph
+by Kawabe's Lemma~4.1, Case~1 \cite[pp.~8--9]{K}.
+The last $(0,1)$ and first $(1,0)$ supply a zero in gap $w-1$ of
+$u$ and of $v$, respectively. Pair them at cost zero. All other pairs
+admit simple paths of length at most $w-1$, giving $(p-1)(w-1)$.
+
+\paragraph{When both extremes contain a common one.}
+Choose a strongly connected alignment by \cite[Lemma~4.1]{K}.
+We prove that the zeros can be paired at distances at most $w-2$.
+
+Let $a,z$ be common ones at minimum and maximum height, respectively.
+On the cyclic interval $[a,z)$ let $A,B$ count the ones in $u,v$.
+Their difference $h=A-B$ is the height range, since both endpoints
+contribute zero to the height increment. We have $h\ge1$ since $u\ne v$.
+Exactly $A$ head labels occur on the interval and none recurs outside it,
+since $a$ and $z$ both start new gaps in $u$. The same holds for the
+$B$ tail labels.
+
+A simple directed path or cycle of length $d$ uses distinct heads
+and distinct tails. Exactly $w-d$ heads are missing, so counting its
+edge positions in $[a,z)$ gives
+\[
+ A-(w-d)\le \#\{\text{edge positions in }[a,z)\}\le B,
+ \qquad d\le w-h.
+\]
+If $d=w-h$ for a path, the two counts agree. All $h$
+missing heads then belong to the $A$ labels, while every one of the
+$B$ tails occurs. Hence the initial vertex (a missing head) lies among the $A$ labels,
+and the terminal vertex (a missing tail) lies outside the $B$ labels.
+
+Pair the zeros at each $(0,0)$ position $t$ with each other. A shortest
+path from $H(t)$ to $T(t)$ closes to a simple cycle with the edge at
+$t$ (a loop if the distance is zero), so the path has length at most
+$w-h-1$.
+
+\paragraph{Pairing the crossings.}
+Each remaining zero of $u$ occurs at a $(0,1)$ step $s$ that lowers the
+height from some $j$ to $j-1$. Pair it with the zero of $v$ at the
+next step $t$ that raises the height from $j-1$ to $j$, reading cyclically.
+This is a bijection because the crossings of each level boundary
+alternate in direction.
+
+Suppose a shortest path from $H(s)$ to $T(t)$ had length $w-h$.
+By the equality case, $H(s)$ is among the $A$ labels, so $s\in[a,z)$.
+The height must return to $j$ before the common one at the maximum $z$.
+Thus $t\in[a,z)$ as well. But then $T(t)$ is one of the $B$ tails,
+contrary to the terminal-vertex condition. Every shortest path in this pairing
+therefore has length at most $w-h-1$. When both extremes contain a
+common one we have proved the stronger estimate
+\begin{equation}\label{range}
+ K_0(u,v)\le p(w-h-1)\le p(w-2).
+\end{equation}
+
+\paragraph{Sharpness.}
+In each product in \eqref{prod} the two factors sum to $n-2$, so their
+product is at most $\lfloor(n-2)^2/4\rfloor$. For $p,w\ge2$ Kawabe's
+family \cite[Lemma~6.1, pp.~12--14]{K} satisfies
+\[
+ K_0(0^{p-1}101^{w-1},\,0^p1^w)=(p-1)(w-1).
+\]
+Taking $p=\lfloor n/2\rfloor$ and $w=\lceil n/2\rceil$ attains the bound
+for $n\ge4$. For $1\le n\le3$ the initial rotation cases give zero.
+\end{proof}
+
+\section{Length and choice of symbol}
+
+Thongjarast \cite[Problem~1, \S10.1, p.~18]{T} asks,
+\lq\lq What is the exact, non-asymptotic length needed to equalize two
+binary words of length $n$?'' For zero insertion, the maximum of the
+minimum output lengths is
+\[
+ n+M_0(n)=1+\lfloor n^2/4\rfloor .
+\]
+In particular, no family requires $\Omega(n^3)$ insertions,
+as already follows from Kawabe's quadratic estimate \cite[Theorem~1.1]{K}.
+
+Write $K_1$ for the analogous cost when all insertions are ones.
+Complementing both words interchanges $K_0$ and $K_1$
+\cite[Corollary~5.3]{K}, so their maxima at length $n$ agree.
+
+
+\begin{corollary}\label{choice}
+Over binary pairs $u,v$ with $p\ge2$ zeros and $w\ge2$ ones per word,
+let $K_b(u,v)$ be the minimum number of simultaneous insertions of the
+bit $b\in\{0,1\}$ per word needed for equality up to rotation. Then
+\[
+ \max_{u,v}\min\{K_0(u,v),K_1(u,v)\}=(p-1)(w-1).
+\]
+This is also the maximum of $K_0$ alone when $p\ge w-1$, and of
+$K_1$ alone when $w\ge p-1$.
+\end{corollary}
+
+\begin{proof}
+The first product in \eqref{prod} minus the second is $p-w+1$.
+Hence $p\ge w-1$ gives the desired upper bound for $K_0$, sharpening
+the comparison in \cite[Remark~6.4]{K}. Interchanging $p,w$ by
+complementation gives it for $K_1$ when $w\ge p-1$. These ranges cover
+all pairs. Kawabe's pair in Lemma~6.1 attains both costs,
+by the reversal and complementation argument in \cite[Remark~6.5]{K}.
+\end{proof}
+
+\paragraph{Allowing both symbols.}
+In the unrestricted model of Shinagawa and Nuida
+\cite[Definitions~2.2 and 2.4]{S}, each inserted block can be any common
+binary string. Kawabe \cite[\S8, p.~16]{K} asks for quantitative bounds.
+
+
+\begin{corollary}\label{mixed}
+For binary words with $p\ge2$ zeros and $w\ge2$ ones each, the maximum
+$U(p,w)$ of the minimum simultaneous insertion cost per word for equality
+up to rotation, allowing both symbols, satisfies
+\[
+ \min(p,w)-1\le U(p,w)\le(p-1)(w-1).
+\]
+\end{corollary}
+
+\begin{proof}
+For the upper bound use Corollary~\ref{choice}. For the lower bound
+let $m=\min(p,w)$. Compare $0^p1^w$ with
+$(01)^m0^{p-m}1^{w-m}$. The numbers of changes between cyclically
+adjacent bits are $2$ and $2m$, respectively. Inserting one bit replaces
+one adjacency by two, so this count never decreases and rises by at most
+two. Rotations have the same count, forcing at least $m-1$ insertions.
+\end{proof}
+
+The family attaining Corollary~\ref{choice} illustrates the distinction.
+In cyclic order its words are $10B$ and $01B$, with
+$B=1^{w-1}0^{p-1}$. Inserting $B$ between the first two bits in both
+gives $1B0B$ and $0B1B$, which differ by a half-turn.
+This costs $p+w-2$, strictly less than $(p-1)(w-1)$ when
+$(p-2)(w-2)>1$.
+
+\paragraph{Construction time.}
+For $p,w\ge2$ we can meet \eqref{prod}
+in $O(nw)$ time and $O(n)$ space, as in Kawabe's construction for the
+earlier bound \cite[Remark~4.2 and \S7]{K}. Choose the alignment in linear
+time and retain the position labels of the at most $2w$ edges from
+positions other than $(0,0)$. Every omitted edge repeats the preceding
+one. With these lists a breadth-first search and path update cost $O(w)$.
+To pair crossings, start at a maximum. Push each downward step onto
+a stack and match each upward step to the last unmatched downward step.
+The height never exceeds its starting value, so the stack never underflows
+and is empty at the end. This takes $O(n)$ time.
+For each pair of zeros, reuse the search space and increment
+the counts along a shortest path. Counts are at most $p$,
+so standard $O(\log n)$-bit words suffice. Finding an optimal vector for
+each pair in this time \cite[\S8]{K}, the exact unrestricted maximum and
+the zero-only maximum for $2\le p<w-1$ remain undecided by this argument.
+
+\section{Verification}
+In \texttt{Kawabe.CyclicGapOrder},
+\href{https://github.com/the-omega-institute/trureturing/blob/b446c5e534831e2e316b38e23949dfdcc9519b88/D5/S1/Words/ZeroCyclicEqualization/KawabeInsertionFlow.lean}{\texttt{insertionCost}} sums the common vector and
+\href{https://github.com/the-omega-institute/trureturing/blob/b446c5e534831e2e316b38e23949dfdcc9519b88/D5/S1/Words/ZeroCyclicEqualization/KawabeCost.lean}{\texttt{zeroCyclicCost}}
+minimizes this sum over expansions agreeing up to rotation.
+We state the first two bounds for $p,w\ge2$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \href{https://github.com/the-omega-institute/trureturing/blob/b446c5e534831e2e316b38e23949dfdcc9519b88/D5/S1/Words/ZeroCyclicEqualization/KawabeStrongOffset.lean}{\texttt{zeroCyclicCost\_le\_no\_common\_at\_extremum}}
+gives $(p-1)(w-1)$ when at least one extreme lacks a common one.
+\item \href{https://github.com/the-omega-institute/trureturing/blob/b446c5e534831e2e316b38e23949dfdcc9519b88/D5/S1/Words/ZeroCyclicEqualization/KawabeCommonExtremaUpper.lean}{\texttt{zeroCyclicCost\_le\_of\_common\_extrema}}
+gives $p(w-2)$ for distinct words with common ones at both extremes.
+\item \href{https://github.com/the-omega-institute/trureturing/blob/b446c5e534831e2e316b38e23949dfdcc9519b88/D5/S1/Words/ZeroCyclicEqualization/KawabeMaximum.lean}{\texttt{worstCase\_zeroCyclicCost}}
+proves the formula for $M_0(n)$ for every $n\ge1$.
+\end{itemize}
+The common-extrema declaration uses residual potentials. The pairing argument, \eqref{range} and Section~3 are written proofs.
+The program checks Theorem~1 and Corollary~2 through length eight
+and Corollary~3 through length six by direct insertion and rotation.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{K} Haruyuki Kawabe, \emph{Asymptotically Sharp Bounds for
+Zero-Cyclic Equalization of Binary Words}, \href{https://arxiv.org/abs/2612.05172v1}{arXiv:2612.05172v1} (2026).
+\bibitem{S} Kazumasa Shinagawa and Koji Nuida, \emph{Cyclic Equalizability of Words and Its Application to Card-Based Cryptography}, \href{https://arxiv.org/abs/2507.04916v1}{arXiv:2507.04916v1} (2025).
+\bibitem{T} Sarunyu Thongjarast, \emph{0-Cyclic Equalizability of Binary Words
+Characterized by Hamming Weight}, \href{https://arxiv.org/abs/2607.18452v1}{arXiv:2607.18452v1} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

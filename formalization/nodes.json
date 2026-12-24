@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:kawabe-2026-zero-cyclic-equalization:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "b446c5e534831e2e316b38e23949dfdcc9519b88",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b446c5e534831e2e316b38e23949dfdcc9519b88/D5/S1/Words/ZeroCyclicEqualization/KawabeMaximum.lean"
+      },
+      "lineage": "collected:kawabe-2026-zero-cyclic-equalization:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "kawabe-2026-zero-cyclic-equalization",
+      "scope": "in_scope",
+      "statement": "For every integer $n\\ge1$, the maximum $M_0(n)$ of the minimum number\nof simultaneous zero insertions per word needed to make two equal-weight\nlength-$n$ binary words cyclically equivalent is\n\\[\n M_0(n)=\\left\\lfloor (n-2)^2/4\\right\\rfloor .\n\\]\nFor any such pair $u,v$ with $p\\ge2$ zeros and $w\\ge2$ ones per word,\nthe minimum $K_0(u,v)$ satisfies\n\\begin{equation}\n K_0(u,v)\\le \\max\\{(p-1)(w-1),\\,p(w-2)\\}.\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "The exact maximum in Kawabe's zero-cyclic equalization problem",
+      "toolchain": null,
+      "version": 1,
+      "work": "kawabe-2026-zero-cyclic-equalization"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:kawabe-2026-zero-cyclic-equalization:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b446c5e534831e2e316b38e23949dfdcc9519b88",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b446c5e534831e2e316b38e23949dfdcc9519b88/D5/S1/Words/ZeroCyclicEqualization/KawabeMaximum.lean"
+      },
+      "lineage": "collected:kawabe-2026-zero-cyclic-equalization:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "kawabe-2026-zero-cyclic-equalization",
+      "scope": "in_scope",
+      "statement": "Over binary pairs $u,v$ with $p\\ge2$ zeros and $w\\ge2$ ones per word,\nlet $K_b(u,v)$ be the minimum number of simultaneous insertions of the\nbit $b\\in\\{0,1\\}$ per word needed for equality up to rotation. Then\n\\[\n \\max_{u,v}\\min\\{K_0(u,v),K_1(u,v)\\}=(p-1)(w-1).\n\\]\nThis is also the maximum of $K_0$ alone when $p\\ge w-1$, and of\n$K_1$ alone when $w\\ge p-1$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "The exact maximum in Kawabe's zero-cyclic equalization problem",
+      "toolchain": null,
+      "version": 1,
+      "work": "kawabe-2026-zero-cyclic-equalization"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:kawabe-2026-zero-cyclic-equalization:1:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b446c5e534831e2e316b38e23949dfdcc9519b88",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b446c5e534831e2e316b38e23949dfdcc9519b88/D5/S1/Words/ZeroCyclicEqualization/KawabeMaximum.lean"
+      },
+      "lineage": "collected:kawabe-2026-zero-cyclic-equalization:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "kawabe-2026-zero-cyclic-equalization",
+      "scope": "in_scope",
+      "statement": "For binary words with $p\\ge2$ zeros and $w\\ge2$ ones each, the maximum\n$U(p,w)$ of the minimum simultaneous insertion cost per word for equality\nup to rotation, allowing both symbols, satisfies\n\\[\n \\min(p,w)-1\\le U(p,w)\\le(p-1)(w-1).\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "The exact maximum in Kawabe's zero-cyclic equalization problem",
+      "toolchain": null,
+      "version": 1,
+      "work": "kawabe-2026-zero-cyclic-equalization"
+    }
+  ]
+}
