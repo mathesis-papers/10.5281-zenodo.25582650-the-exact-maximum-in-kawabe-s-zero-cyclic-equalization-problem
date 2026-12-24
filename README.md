@@ -5,13 +5,15 @@
 We answer Kawabe's open question (arXiv:2612.05172v1, §8, p. 16) by showing that floor((n−2)²/4) simultaneous zero insertions per word suffice and are sometimes necessary at every length n ≥ 1. Two equal-weight binary words receive the same insertion vector and must agree up to rotation. We pair downward and upward crossings of the same height to shorten routes in Kawabe's transport graph. If each word has p ≥ 2 zeros and w ≥ 2 ones, allowing a choice of one symbol to insert throughout gives the sharp bound (p−1)(w−1).
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25582651](https://doi.org/10.5281/zenodo.25582651)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25582650](https://doi.org/10.5281/zenodo.25582650)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [kawabe-2026-zero-cyclic-equalization](https://mathesis-omega-research.apps.chrono-ai.fun/papers/kawabe-2026-zero-cyclic-equalization?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). The exact maximum in Kawabe's zero-cyclic equalization problem. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/kawabe-2026-zero-cyclic-equalization?version=1
+Haobo Ma, Wenlin Zhang (2026). The exact maximum in Kawabe's zero-cyclic equalization problem. Mathesis, version 1. https://doi.org/10.5281/zenodo.25582651
 
 ## Statement progress
 
